@@ -19,12 +19,18 @@ class SMAUnit(str, Enum):
     CELSIUS = "celsius"
     HERTZ = "hertz"
     VOLT_AMPERE_REACTIVE = "volt_ampere_reactive"
+    VOLT_AMPERE = "volt_ampere"
+    AMPERE_HOUR = "ampere_hour"
     SECONDS = "seconds"
     PERCENT = "percent"
     POWER_FACTOR = "power_factor"
 
     # SMA enum, value keys defined in KnownChannel enum_values dict
     ENUM = "enum"
+
+    # a numeric SMA code that cannot sensibly be mapped to an enum (e.g. country
+    # dataset, event message id or a bit field). shown as-is, without statistics.
+    CODE = "code"
 
 
 class SMADeviceKind(str, Enum):
@@ -69,8 +75,13 @@ __CONNECTION_STATUS_ENUM_VALUES = {
     455: "warning",
 }
 
-__COMMON_ENUM_VALUES = {
+__HEALTH_ENUM_VALUES = {
     **__CONNECTION_STATUS_ENUM_VALUES,
+    35: "fault",
+}
+
+__COMMON_ENUM_VALUES = {
+    **__HEALTH_ENUM_VALUES,
     304: "island_operation",
     305: "island_operation",
     306: "island_operation",
@@ -87,6 +98,124 @@ __COMMON_ENUM_VALUES = {
     454: "calibration",
     456: "waiting_for_dc_start_condition",
     457: "waiting_for_grid_voltage",
+}
+
+# NOTE: the enum values below were taken from the SMA localization tables (tag ids).
+# values marked as "seen" were observed on a Sunny Tripower Hybrid X 12 (issue #146),
+# the remaining values are plausible states of the same channel but not validated.
+
+__BATTERY_OPERATING_STATUS_ENUM_VALUES = {
+    303: "off",
+    2289: "charge_battery",
+    2290: "discharge_battery",
+    2291: "battery_standby",
+    2292: "charge_battery",  # seen
+    2293: "discharge_battery",  # seen
+    2294: "battery_management_update",
+    2295: "battery_management_update_failed",
+    2296: "new_battery_detected",
+}
+
+__ON_OFF_ENUM_VALUES = {
+    303: "off",  # seen
+    308: "on",
+}
+
+__BACKUP_STATUS_ENUM_VALUES = {
+    303: "off",
+    1440: "grid_mode",  # seen
+    1441: "offgrid_operation",
+    1462: "backup_not_available",
+    1854: "backup_operation",
+}
+
+__DERATING_REASON_ENUM_VALUES = {
+    557: "overtemperature",
+    884: "not_active",  # seen
+    1704: "max_power",
+    1705: "frequency_deviation",
+    1706: "pv_current",
+    3520: "voltage_deviation",
+    3552: "ac_current_limitation",
+    3553: "max_apparent_power",
+}
+
+__GRID_RELAY_STATUS_ENUM_VALUES = {
+    51: "closed",  # seen
+    311: "open",
+}
+
+__GENERAL_OPERATING_STATUS_ENUM_VALUES = {
+    303: "off",
+    569: "activated",  # seen
+    1295: "standby",
+    1795: "locked",
+}
+
+__PLANT_MAINS_CONNECTION_ENUM_VALUES = {
+    1779: "separated",
+    1780: "public_grid",  # seen
+    1781: "island_grid",
+}
+
+__BLOCK_STATUS_ENUM_VALUES = {
+    302: "none",  # seen
+    1795: "locked",
+    1796: "blocked_after_error",
+}
+
+__OPERATING_STATUS_ENUM_VALUES = {
+    295: "mpp",  # seen
+    381: "stop",
+    443: "constant_voltage",
+    1392: "fault",
+    1393: "waiting_for_pv_voltage",
+    1467: "start",
+    1469: "shut_down",
+    1480: "waiting_for_utility",
+    1855: "stand_alone_operation",
+    2119: "derating",
+}
+
+__STANDBY_STATUS_ENUM_VALUES = {
+    302: "none",  # seen
+    1295: "standby",
+}
+
+__EXCITATION_TYPE_ENUM_VALUES = {
+    1041: "overexcited",  # seen
+    1042: "underexcited",
+}
+
+__UPDATE_STATUS_ENUM_VALUES = {
+    302: "none",  # seen
+    595: "update_successful",
+    596: "update_failed",
+    1238: "update_started",
+    5448: "update_in_progress",
+}
+
+__WIFI_SCAN_STATUS_ENUM_VALUES = {
+    3366: "no_scan_completed",  # seen
+    3367: "scan_active",
+    3368: "scan_failed",
+    3369: "scan_successful",
+}
+
+__WIFI_ANTENNA_TYPE_ENUM_VALUES = {
+    3326: "internal_antenna",  # seen
+    3327: "external_antenna",
+}
+
+__WIFI_CONNECTION_STATUS_ENUM_VALUES = {
+    **__HEALTH_ENUM_VALUES,  # 303 seen
+    1725: "no_connection",
+}
+
+__SOFT_ACCESS_POINT_STATUS_ENUM_VALUES = {
+    303: "off",  # seen
+    307: "ok",
+    308: "on",
 }
 
 
@@ -329,7 +458,7 @@ __KNOWN_CHANNELS: dict[
     ),
     "Measurement.Metering.GridMs.TotVA": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
-        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+        unit=SMAUnit.VOLT_AMPERE,
     ),
     "Measurement.Metering.GridMs.TotVAr": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
@@ -357,15 +486,15 @@ __KNOWN_CHANNELS: dict[
     ),
     "Measurement.Metering.GridMs.VA.phsA": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
-        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+        unit=SMAUnit.VOLT_AMPERE,
     ),
     "Measurement.Metering.GridMs.VA.phsB": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
-        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+        unit=SMAUnit.VOLT_AMPERE,
     ),
     "Measurement.Metering.GridMs.VA.phsC": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
-        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+        unit=SMAUnit.VOLT_AMPERE,
     ),
     "Measurement.Metering.GridMs.VAr.phsA": KnownChannelEntry(
         device_kind=SMADeviceKind.GRID,
@@ -479,13 +608,13 @@ __KNOWN_CHANNELS: dict[
     ),
     "Measurement.Bat.Diag.TotAhIn": KnownChannelEntry(
         device_kind=SMADeviceKind.BATTERY,
-        unit=SMAUnit.AMPERE,
+        unit=SMAUnit.AMPERE_HOUR,
         category=SMAChannelCategory.DIAGNOSTIC,
         cumulative_mode=SMACumulativeMode.TOTAL,
     ),
     "Measurement.Bat.Diag.TotAhOut": KnownChannelEntry(
         device_kind=SMADeviceKind.BATTERY,
-        unit=SMAUnit.AMPERE,
+        unit=SMAUnit.AMPERE_HOUR,
         category=SMAChannelCategory.DIAGNOSTIC,
         cumulative_mode=SMACumulativeMode.TOTAL,
     ),
@@ -510,12 +639,13 @@ __KNOWN_CHANNELS: dict[
     "Measurement.Bat.OpStt[]": KnownChannelEntry(
         device_kind=SMADeviceKind.BATTERY,
         unit=SMAUnit.ENUM,
-        enum_values=__COMMON_ENUM_VALUES,
+        enum_values=__BATTERY_OPERATING_STATUS_ENUM_VALUES,
     ),
     "Measurement.Bat.OpTms[]": KnownChannelEntry(
         device_kind=SMADeviceKind.BATTERY,
         unit=SMAUnit.SECONDS,
         category=SMAChannelCategory.DIAGNOSTIC,
+        cumulative_mode=SMACumulativeMode.TOTAL,
     ),
     "Measurement.Bat.TmpVal": KnownChannelEntry(
         device_kind=SMADeviceKind.BATTERY,
@@ -761,6 +891,253 @@ __KNOWN_CHANNELS: dict[
         unit=SMAUnit.ENUM,
         category=SMAChannelCategory.DIAGNOSTIC,
         enum_values=__CONNECTION_STATUS_ENUM_VALUES,  # TODO: Measurement.WebConn.Stt enum_values may be partially incorrect, only [307] are validated
+    ),
+    # Sunny Tripower Hybrid X (issue #146)
+    "Measurement.GridMs.PhV.phsA2B": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.GridMs.PhV.phsB2C": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.GridMs.PhV.phsC2A": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.GridMs.TotA": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.AMPERE,
+    ),
+    "Measurement.GridMs.TotVA": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE,
+    ),
+    "Measurement.GridMs.VA.phsA": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE,
+    ),
+    "Measurement.GridMs.VA.phsB": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE,
+    ),
+    "Measurement.GridMs.VA.phsC": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE,
+    ),
+    "Measurement.GridMs.VAr.phsA": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+    ),
+    "Measurement.GridMs.VAr.phsB": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+    ),
+    "Measurement.GridMs.VAr.phsC": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT_AMPERE_REACTIVE,
+    ),
+    "Measurement.GridMs.W.phsA": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.WATT,
+    ),
+    "Measurement.GridMs.W.phsB": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.WATT,
+    ),
+    "Measurement.GridMs.W.phsC": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.WATT,
+    ),
+    "Measurement.GridMs.TotPFExt": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__EXCITATION_TYPE_ENUM_VALUES,
+    ),
+    "Measurement.GridMs.GriTyp": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.GridGuard.Cntry": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Metering.DyWhOut": KnownChannelEntry(
+        device_kind=SMADeviceKind.PV,
+        unit=SMAUnit.WATT_HOUR,
+        cumulative_mode=SMACumulativeMode.TOTAL,
+    ),
+    "Measurement.Bat.Diag.ActlCapacNomArr[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.PERCENT,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Bat.RemCtl.RemCtlStt[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__ON_OFF_ENUM_VALUES,
+    ),
+    "Measurement.Bat.TmpValMax[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.CELSIUS,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Bat.TmpValMin[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.CELSIUS,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.Bat.Health": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__HEALTH_ENUM_VALUES,
+    ),
+    "Measurement.Operation.Bat.Health[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__HEALTH_ENUM_VALUES,
+    ),
+    "Measurement.Operation.BckStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        enum_values=__BACKUP_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.DrtStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__DERATING_REASON_ENUM_VALUES,
+    ),
+    "Measurement.Operation.Evt.Dsc": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.Evt.Msg": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.Evt.EvtNo": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.EvtCntUsr": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        cumulative_mode=SMACumulativeMode.COUNTER,
+    ),
+    "Measurement.Operation.GriSwStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__GRID_RELAY_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.HealthStt.Alm": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.WATT,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.HealthStt.Ok": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.WATT,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.HealthStt.Wrn": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.WATT,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.OpStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        enum_values=__GENERAL_OPERATING_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.PvGriConn": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__PLANT_MAINS_CONNECTION_ENUM_VALUES,
+    ),
+    "Measurement.Operation.RstrLokStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__BLOCK_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.RunStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        enum_values=__OPERATING_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.StandbyStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__STANDBY_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Operation.WRedEx": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.PERCENT,
+    ),
+    "Measurement.InOut.GI1": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.InOut.GO1": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Spdwr.ComSocA.Stt[]": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__HEALTH_ENUM_VALUES,
+    ),
+    "Measurement.Upd.Stt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__UPDATE_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Wl.AcqStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__WIFI_SCAN_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Wl.AntMod": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__WIFI_ANTENNA_TYPE_ENUM_VALUES,
+    ),
+    "Measurement.Wl.ConnStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__WIFI_CONNECTION_STATUS_ENUM_VALUES,
+    ),
+    "Measurement.Wl.SigPwr": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PERCENT,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Wl.SoftAcsConnStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__SOFT_ACCESS_POINT_STATUS_ENUM_VALUES,
     ),
 }
 
