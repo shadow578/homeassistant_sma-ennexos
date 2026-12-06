@@ -105,19 +105,19 @@
                 "name": "Blindleistung Netzverknüpfungspunkt L3"
             },
             "measurement_metering_pccms_plntw": {
-                "name": "Netzverknüfungspunkt Bezugsleistung"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung"
             },
             "measurement_metering_pccms_plntw_phsa": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L1"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L1"
             },
             "measurement_metering_pccms_plntw_phsb": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L2"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L2"
             },
             "measurement_metering_pccms_plntw_phsc": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L3"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L3"
             },
             "measurement_metering_pccms_plntwh": {
-                "name": "Netzverknüfungspunkt Gesamter Energiebezug"
+                "name": "Netzverknüpfungspunkt Gesamte Einspeiseenergie"
             },
             "measurement_metering_totwhout_pv": {
                 "name": "PV-Gesamtertrag"
@@ -126,16 +126,16 @@
                 "name": "Anlagenverfügbarkeit"
             },
             "measurement_operation_curavailvarovext": {
-                "name": "Verfügbare Überregte Blindleistung"
+                "name": "Verfügbare übererregte Blindleistung"
             },
             "measurement_operation_curavailvarovextnom": {
-                "name": "Verfügbare Überregte Blindleistung"
+                "name": "Verfügbare übererregte Blindleistung"
             },
             "measurement_operation_curavailvarunext": {
-                "name": "Verfügbare unterregte Blindleistung"
+                "name": "Verfügbare untererregte Blindleistung"
             },
             "measurement_operation_curavailvarunextnom": {
-                "name": "Verfügbare unterregte Blindleistung"
+                "name": "Verfügbare untererregte Blindleistung"
             },
             "measurement_operation_health": {
                 "name": "Gerätezustand",
@@ -263,7 +263,7 @@
                 "name": "Überspannung Warnungszähler"
             },
             "measurement_bat_diag_cntwrnsoclo": {
-                "name": "Niedrige Batterieladung Warungszähler"
+                "name": "Niedrige Batterieladung Warnungszähler"
             },
             "measurement_bat_diag_dschamax": {
                 "name": "Maximaler Entladestrom"
@@ -323,10 +323,10 @@
                 "name": "Netzverbindung Frequenz"
             },
             "measurement_extgridms_hzmax": {
-                "name": "Maximale Freqenz Netzverbindung"
+                "name": "Maximale Frequenz Netzverbindung"
             },
             "measurement_extgridms_hzmin": {
-                "name": "Minimale Freqenz Netzverbindung"
+                "name": "Minimale Frequenz Netzverbindung"
             },
             "measurement_extgridms_phv_phsa": {
                 "name": "Spannung Netzverbindung L1"

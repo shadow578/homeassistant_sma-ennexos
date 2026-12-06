@@ -185,8 +185,12 @@ class SMASensor(SMAEntity, SensorEntity):
             self._attr_extra_state_attributes = {"enum_value": value}
 
             # enum values are always ints
-            # fallback to raw value if no enum value found or invalid
-            if isinstance(value, int):
+            # fallback to raw value if no enum value found or invalid.
+            # no value (None) is expected (e.g. channel currently not available) and
+            # results in state 'unknown' without logging a warning on every update.
+            if value is None:
+                pass
+            elif isinstance(value, int):
                 value = self.enum_values.get(value, None)
             else:
                 LOGGER.warning(
