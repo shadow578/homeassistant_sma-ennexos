@@ -91,7 +91,7 @@ def channel_to_translation_key(channel_id: str) -> str:
     which is suffixed with "_indexed" (e.g. "measurement_dcms_watt_indexed").
     the translated name of these channels is expected to contain an "{index}" placeholder
     (see channel_to_translation_placeholders).
-    the suffix ensures that a array channel never shares a translation key with a non-array channel
+    the suffix ensures that an array channel never shares a translation key with a non-array channel
     of the same name (e.g. "Measurement.Bat.Vol" and "Measurement.Bat.Vol[0]").
 
     :param channel_id: The channel_id of the channel.

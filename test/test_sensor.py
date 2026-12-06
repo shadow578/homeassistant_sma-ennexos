@@ -868,3 +868,52 @@ async def test_sensor_array_channel_name_includes_index(
         state = hass.states.get(f"sensor.mock_inverter_measurement_dcms_watt_{i}")
         assert state
         assert state.attributes["friendly_name"] == f"Mock Inverter DC Power {i}"
+
+
+async def test_sensor_battery_operating_status(
+    hass,
+    mock_sma_client,
+):
+    """Test battery operating status maps charge / discharge states (values seen on Tripower Hybrid X)."""
+    mock_sma_client.components = [
+        ComponentInfo(
+            component_id="mock_inverter",
+            component_type="Inverter",
+            name="Mock Inverter",
+        )
+    ]
+    mock_sma_client.measurements = [
+        ChannelValues(
+            component_id="mock_inverter",
+            channel_id="Measurement.Bat.OpStt[0]",
+            values=[TimeValuePair(time="2024-02-01T11:25:46Z", value=2293)],
+        )
+    ]
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        entry_id="MOCK",
+        data={
+            CONF_HOST: "sma.local",
+            CONF_USERNAME: "user",
+            CONF_PASSWORD: "password",
+            CONF_USE_SSL: False,
+            CONF_VERIFY_SSL: True,
+        },
+    )
+    config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.mock_inverter_measurement_bat_opstt_0")
+    assert state
+    assert state.state == "discharge_battery"
+    assert state.attributes["enum_value"] == 2293
+    assert (
+        state.attributes["friendly_name"] == "Mock Inverter Battery operating status 0"
+    )
+
+    # options must not contain duplicates, even if multiple SMA values map to the same state
+    options = state.attributes["options"]
+    assert len(options) == len(set(options))
+    assert "charge_battery" in options
