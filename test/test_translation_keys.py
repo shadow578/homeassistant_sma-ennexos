@@ -46,6 +46,28 @@ def assert_channel_translation_keys_present(file_path: str):
             f"Entity name translation for channel '{channel_id}' is empty (translation_key='{translation_key}')"
         )
 
+        # array channels must show their index, non-array channels must not use placeholders
+        if channel_id.endswith("[]"):
+            assert "{index}" in name, (
+                f"Entity name translation for array channel '{channel_id}' is missing the {{index}} placeholder (translation_key='{translation_key}')"
+            )
+        else:
+            assert "{" not in name, (
+                f"Entity name translation for channel '{channel_id}' contains a placeholder, but is not an array channel (translation_key='{translation_key}')"
+            )
+
+        # enum channels must have a translation for every possible state
+        known_channel = __KNOWN_CHANNELS[channel_id]
+        if known_channel.enum_values is not None:
+            states = entry.get("state")
+            assert isinstance(states, dict), (
+                f"Missing state translations for enum channel '{channel_id}' (translation_key='{translation_key}')"
+            )
+            for state_key in known_channel.enum_values.values():
+                assert states.get(state_key), (
+                    f"Missing state translation '{state_key}' for enum channel '{channel_id}' (translation_key='{translation_key}')"
+                )
+
 
 def test_translation_keys_present_en():
     """Ensure translation is present for english language."""

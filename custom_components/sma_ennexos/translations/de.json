@@ -105,19 +105,19 @@
                 "name": "Blindleistung Netzverknüpfungspunkt L3"
             },
             "measurement_metering_pccms_plntw": {
-                "name": "Netzverknüfungspunkt Bezugsleistung"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung"
             },
             "measurement_metering_pccms_plntw_phsa": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L1"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L1"
             },
             "measurement_metering_pccms_plntw_phsb": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L2"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L2"
             },
             "measurement_metering_pccms_plntw_phsc": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L3"
+                "name": "Netzverknüpfungspunkt Einspeiseleistung L3"
             },
             "measurement_metering_pccms_plntwh": {
-                "name": "Netzverknüfungspunkt Gesamter Energiebezug"
+                "name": "Netzverknüpfungspunkt Gesamte Einspeiseenergie"
             },
             "measurement_metering_totwhout_pv": {
                 "name": "PV-Gesamtertrag"
@@ -126,16 +126,16 @@
                 "name": "Anlagenverfügbarkeit"
             },
             "measurement_operation_curavailvarovext": {
-                "name": "Verfügbare Überregte Blindleistung"
+                "name": "Verfügbare übererregte Blindleistung"
             },
             "measurement_operation_curavailvarovextnom": {
-                "name": "Verfügbare Überregte Blindleistung"
+                "name": "Verfügbare übererregte Blindleistung"
             },
             "measurement_operation_curavailvarunext": {
-                "name": "Verfügbare unterregte Blindleistung"
+                "name": "Verfügbare untererregte Blindleistung"
             },
             "measurement_operation_curavailvarunextnom": {
-                "name": "Verfügbare unterregte Blindleistung"
+                "name": "Verfügbare untererregte Blindleistung"
             },
             "measurement_operation_health": {
                 "name": "Gerätezustand",
@@ -156,7 +156,8 @@
                     "calibration": "Kalibrierung",
                     "warning": "Warnung",
                     "waiting_for_dc_start_condition": "Warte auf DC-Startbedingung",
-                    "waiting_for_grid_voltage": "Warte auf Netzspannung"
+                    "waiting_for_grid_voltage": "Warte auf Netzspannung",
+                    "fault": "Fehler"
                 }
             },
             "measurement_operation_wmaxinlimnom": {
@@ -240,6 +241,9 @@
             "measurement_bat_amp": {
                 "name": "Batteriestrom"
             },
+            "measurement_bat_amp_indexed": {
+                "name": "Batteriestrom {index}"
+            },
             "measurement_bat_chastt": {
                 "name": "Batterie Ladestand"
             },
@@ -259,7 +263,7 @@
                 "name": "Überspannung Warnungszähler"
             },
             "measurement_bat_diag_cntwrnsoclo": {
-                "name": "Niedrige Batterieladung Warungszähler"
+                "name": "Niedrige Batterieladung Warnungszähler"
             },
             "measurement_bat_diag_dschamax": {
                 "name": "Maximaler Entladestrom"
@@ -274,22 +278,34 @@
                 "name": "Minimale Batterietemperatur"
             },
             "measurement_bat_diag_totahin": {
-                "name": "Summe Ladestrom"
+                "name": "Gesamte geladene Amperestunden"
             },
             "measurement_bat_diag_totahout": {
-                "name": "Summe Entladestrom"
+                "name": "Gesamte entladene Amperestunden"
             },
             "measurement_bat_diag_volmax": {
                 "name": "Maximale Batteriespannung"
             },
+            "measurement_bat_diag_volmax_indexed": {
+                "name": "Maximale Batteriespannung {index}"
+            },
             "measurement_bat_tmpval": {
                 "name": "Batterietemperatur"
+            },
+            "measurement_bat_tmpval_indexed": {
+                "name": "Batterietemperatur {index}"
             },
             "measurement_bat_vol": {
                 "name": "Batteriespannung"
             },
+            "measurement_bat_vol_indexed": {
+                "name": "Batteriespannung {index}"
+            },
             "measurement_coolsys_inverter_tmpval": {
                 "name": "Temperatur Wechselrichter"
+            },
+            "measurement_coolsys_inverter_tmpval_indexed": {
+                "name": "Temperatur Wechselrichter {index}"
             },
             "measurement_coolsys_tr_tmpval": {
                 "name": "Temperatur Transformator"
@@ -307,10 +323,10 @@
                 "name": "Netzverbindung Frequenz"
             },
             "measurement_extgridms_hzmax": {
-                "name": "Maximale Freqenz Netzverbindung"
+                "name": "Maximale Frequenz Netzverbindung"
             },
             "measurement_extgridms_hzmin": {
-                "name": "Minimale Freqenz Netzverbindung"
+                "name": "Minimale Frequenz Netzverbindung"
             },
             "measurement_extgridms_phv_phsa": {
                 "name": "Spannung Netzverbindung L1"
@@ -381,17 +397,17 @@
             "measurement_gridms_totpfeei": {
                 "name": "EEI-Verschiebungsfaktor"
             },
-            "measurement_dcms_vol": {
-                "name": "Spannung DC-Seite"
+            "measurement_dcms_vol_indexed": {
+                "name": "Spannung DC-Seite {index}"
             },
-            "measurement_dcms_amp": {
-                "name": "Strom DC-Seite"
+            "measurement_dcms_amp_indexed": {
+                "name": "Strom DC-Seite {index}"
             },
-            "measurement_dcms_watt": {
-                "name": "Leistung DC-Seite"
+            "measurement_dcms_watt_indexed": {
+                "name": "Leistung DC-Seite {index}"
             },
-            "measurement_dcms_totdcencntwh": {
-                "name": "Abgegebene Energie String"
+            "measurement_dcms_totdcencntwh_indexed": {
+                "name": "Abgegebene Energie String {index}"
             },
             "measurement_bat_availbatchrgwh": {
                 "name": "Verfügbare Ladeenergie der Batterie"
@@ -399,71 +415,80 @@
             "measurement_bat_availbatdschwh": {
                 "name": "Verfügbare Entladeenergie der Batterie"
             },
-            "measurement_bat_celvolmax": {
-                "name": "Maximale Zellspannung"
+            "measurement_bat_celvolmax_indexed": {
+                "name": "Maximale Zellspannung {index}"
             },
-            "measurement_bat_celvolmin": {
-                "name": "Minimale Zellspannung"
+            "measurement_bat_celvolmin_indexed": {
+                "name": "Minimale Zellspannung {index}"
             },
-            "measurement_bat_celvolsum": {
-                "name": "Summe der Zellspannungen"
+            "measurement_bat_celvolsum_indexed": {
+                "name": "Summe der Zellspannungen {index}"
             },
-            "measurement_bat_chaampsptdmd": {
-                "name": "Maximaler Ladestrom"
+            "measurement_bat_chaampsptdmd_indexed": {
+                "name": "Maximaler Ladestrom {index}"
             },
-            "measurement_bat_chasttarr": {
-                "name": "Batterie Ladestand"
+            "measurement_bat_chasttarr_indexed": {
+                "name": "Batterie Ladestand {index}"
             },
-            "measurement_bat_chavolsptdmd": {
-                "name": "Ladeschlussspannung"
+            "measurement_bat_chavolsptdmd_indexed": {
+                "name": "Ladeschlussspannung {index}"
             },
-            "measurement_bat_dschampsptdmd": {
-                "name": "Maximaler Entladestrom"
+            "measurement_bat_dschampsptdmd_indexed": {
+                "name": "Maximaler Entladestrom {index}"
             },
-            "measurement_bat_dschvolsptdmd": {
-                "name": "Entladeschlussspannung"
+            "measurement_bat_dschvolsptdmd_indexed": {
+                "name": "Entladeschlussspannung {index}"
             },
-            "measurement_bat_opstt": {
-                "name": "Betriebsstatus der Batterie"
+            "measurement_bat_opstt_indexed": {
+                "name": "Betriebsstatus der Batterie {index}",
+                "state": {
+                    "off": "Aus",
+                    "charge_battery": "Batterie laden",
+                    "discharge_battery": "Batterie entladen",
+                    "battery_standby": "Batterie Standby",
+                    "battery_management_update": "Update Batteriemanagementsystem",
+                    "battery_management_update_failed": "Update Batteriemanagementsystem nicht erfolgreich",
+                    "new_battery_detected": "Neue Batterie erkannt"
+                }
             },
-            "measurement_bat_optms": {
-                "name": "Gesamte Betriebszeit der Batterie"
+            "measurement_bat_optms_indexed": {
+                "name": "Gesamte Betriebszeit der Batterie {index}"
             },
             "measurement_batchrg_actbatchrg": {
                 "name": "Ladung der aktuellen Batterie"
             },
-            "measurement_batchrg_actbatchrgarr": {
-                "name": "Ladung der aktuellen Batterie"
+            "measurement_batchrg_actbatchrgarr_indexed": {
+                "name": "Ladung der aktuellen Batterie {index}"
             },
             "measurement_batchrg_batchrg": {
                 "name": "Batterieladung"
             },
-            "measurement_batchrg_batchrgarr": {
-                "name": "Batterieladung"
+            "measurement_batchrg_batchrgarr_indexed": {
+                "name": "Batterieladung {index}"
             },
             "measurement_batchrg_curbatcha": {
                 "name": "Momentane Batterieladung"
             },
-            "measurement_batchrg_curbatchaarr": {
-                "name": "Momentane Batterieladung"
+            "measurement_batchrg_curbatchaarr_indexed": {
+                "name": "Momentane Batterieladung {index}"
             },
             "measurement_batdsch_actbatdsch": {
                 "name": "Batterieentladung der aktuellen Batterie"
             },
-            "measurement_batdsch_actbatdscharr": {
-                "name": "Batterieentladung der aktuellen Batterie"
+            "measurement_batdsch_actbatdscharr_indexed": {
+                "name": "Batterieentladung der aktuellen Batterie {index}"
             },
             "measurement_batdsch_batdsch": {
                 "name": "Batterieentladung"
             },
-            "measurement_batdsch_batdscharr": {
-                "name": "Batterieentladung"
+            "measurement_batdsch_batdscharr_indexed": {
+                "name": "Batterieentladung {index}"
             },
             "measurement_batdsch_curbatdsch": {
                 "name": "Momentane Batterieentladung"
             },
-            "measurement_batdsch_curbatdscharr": {
-                "name": "Momentane Batterieentladung"
+            "measurement_batdsch_curbatdscharr_indexed": {
+                "name": "Momentane Batterieentladung {index}"
             },
             "measurement_epsms_amp": {
                 "name": "Strom EPS"
@@ -511,7 +536,8 @@
                     "calibration": "Kalibrierung",
                     "warning": "Warnung",
                     "waiting_for_dc_start_condition": "Warte auf DC-Startbedingung",
-                    "waiting_for_grid_voltage": "Warte auf Netzspannung"
+                    "waiting_for_grid_voltage": "Warte auf Netzspannung",
+                    "fault": "Fehler"
                 }
             },
             "measurement_portal_ennexos_connstt": {
@@ -531,6 +557,265 @@
                     "ok": "OK",
                     "warning": "Warnung"
                 }
+            },
+            "measurement_gridms_phv_phsa2b": {
+                "name": "Spannung L1-L2"
+            },
+            "measurement_gridms_phv_phsb2c": {
+                "name": "Spannung L2-L3"
+            },
+            "measurement_gridms_phv_phsc2a": {
+                "name": "Spannung L3-L1"
+            },
+            "measurement_gridms_tota": {
+                "name": "Netzstrom"
+            },
+            "measurement_gridms_totva": {
+                "name": "Netzscheinleistung"
+            },
+            "measurement_gridms_va_phsa": {
+                "name": "Scheinleistung L1"
+            },
+            "measurement_gridms_va_phsb": {
+                "name": "Scheinleistung L2"
+            },
+            "measurement_gridms_va_phsc": {
+                "name": "Scheinleistung L3"
+            },
+            "measurement_gridms_var_phsa": {
+                "name": "Blindleistung L1"
+            },
+            "measurement_gridms_var_phsb": {
+                "name": "Blindleistung L2"
+            },
+            "measurement_gridms_var_phsc": {
+                "name": "Blindleistung L3"
+            },
+            "measurement_gridms_w_phsa": {
+                "name": "Leistung L1"
+            },
+            "measurement_gridms_w_phsb": {
+                "name": "Leistung L2"
+            },
+            "measurement_gridms_w_phsc": {
+                "name": "Leistung L3"
+            },
+            "measurement_gridms_totpfext": {
+                "name": "Erregungsart des cos φ",
+                "state": {
+                    "overexcited": "Übererregt",
+                    "underexcited": "Untererregt"
+                }
+            },
+            "measurement_gridms_grityp": {
+                "name": "Netztyp"
+            },
+            "measurement_gridguard_cntry": {
+                "name": "Eingestellter Länderdatensatz"
+            },
+            "measurement_metering_dywhout": {
+                "name": "Tagesertrag"
+            },
+            "measurement_bat_diag_actlcapacnomarr_indexed": {
+                "name": "Aktuelle Batteriekapazität {index}"
+            },
+            "measurement_bat_remctl_remctlstt_indexed": {
+                "name": "Status Fernsteuerung der Batterie {index}",
+                "state": {
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "measurement_bat_tmpvalmax_indexed": {
+                "name": "Höchste gemessene Batterietemperatur {index}"
+            },
+            "measurement_bat_tmpvalmin_indexed": {
+                "name": "Niedrigste gemessene Batterietemperatur {index}"
+            },
+            "measurement_operation_bat_health": {
+                "name": "Batteriezustand",
+                "state": {
+                    "communication_error": "Kommunikationsfehler",
+                    "off": "Aus",
+                    "ok": "OK",
+                    "warning": "Warnung",
+                    "fault": "Fehler"
+                }
+            },
+            "measurement_operation_bat_health_indexed": {
+                "name": "Batteriezustand {index}",
+                "state": {
+                    "communication_error": "Kommunikationsfehler",
+                    "off": "Aus",
+                    "ok": "OK",
+                    "warning": "Warnung",
+                    "fault": "Fehler"
+                }
+            },
+            "measurement_operation_bckstt": {
+                "name": "Status des Backup-Modus",
+                "state": {
+                    "off": "Aus",
+                    "grid_mode": "Netzbetrieb",
+                    "offgrid_operation": "Inselnetzbetrieb",
+                    "backup_not_available": "Backup nicht verfügbar",
+                    "backup_operation": "Notstrombetrieb aktiv"
+                }
+            },
+            "measurement_operation_drtstt": {
+                "name": "Grund der Leistungsreduzierung",
+                "state": {
+                    "overtemperature": "Übertemperatur",
+                    "not_active": "Nicht aktiv",
+                    "max_power": "Abregelung aufgrund max. Leistung",
+                    "frequency_deviation": "Frequenzabweichung",
+                    "pv_current": "Abregelung aufgrund PV-Strom",
+                    "voltage_deviation": "Spannungsabweichung",
+                    "ac_current_limitation": "Abregelung aufgrund AC-Strombegrenzung",
+                    "max_apparent_power": "Abregelung aufgrund max. Scheinleistung"
+                }
+            },
+            "measurement_operation_evt_dsc": {
+                "name": "Ereignis Fehlerbehebungsmaßnahme"
+            },
+            "measurement_operation_evt_msg": {
+                "name": "Ereignis Meldung"
+            },
+            "measurement_operation_evt_evtno": {
+                "name": "Ereignisnummer"
+            },
+            "measurement_operation_evtcntusr": {
+                "name": "Anzahl Ereignisse für Benutzer"
+            },
+            "measurement_operation_griswstt": {
+                "name": "Status Netzrelais",
+                "state": {
+                    "closed": "Geschlossen",
+                    "open": "Offen"
+                }
+            },
+            "measurement_operation_healthstt_alm": {
+                "name": "Nennleistung im Zustand Fehler"
+            },
+            "measurement_operation_healthstt_ok": {
+                "name": "Nennleistung im Zustand Ok"
+            },
+            "measurement_operation_healthstt_wrn": {
+                "name": "Nennleistung im Zustand Warnung"
+            },
+            "measurement_operation_opstt": {
+                "name": "Allgemeiner Betriebszustand",
+                "state": {
+                    "off": "Aus",
+                    "activated": "Eingeschaltet",
+                    "standby": "Standby",
+                    "locked": "Verriegelt"
+                }
+            },
+            "measurement_operation_pvgriconn": {
+                "name": "Netzanbindung der Anlage",
+                "state": {
+                    "separated": "Getrennt",
+                    "public_grid": "Öffentliches Stromnetz",
+                    "island_grid": "Inselnetz"
+                }
+            },
+            "measurement_operation_rstrlokstt": {
+                "name": "Verriegelungsstatus",
+                "state": {
+                    "none": "Keine",
+                    "locked": "Verriegelt",
+                    "blocked_after_error": "Gesperrt nach Fehler"
+                }
+            },
+            "measurement_operation_runstt": {
+                "name": "Betriebsstatus",
+                "state": {
+                    "mpp": "MPP",
+                    "stop": "Stopp",
+                    "constant_voltage": "Konstantspannung",
+                    "fault": "Fehler",
+                    "waiting_for_pv_voltage": "Warte auf PV-Spannung",
+                    "start": "Start",
+                    "shut_down": "Herunterfahren",
+                    "waiting_for_utility": "Warte auf EVU",
+                    "stand_alone_operation": "Stand-Alone-Betrieb",
+                    "derating": "Abregelung"
+                }
+            },
+            "measurement_operation_standbystt": {
+                "name": "Standby-Status",
+                "state": {
+                    "none": "Keine",
+                    "standby": "Standby"
+                }
+            },
+            "measurement_inout_gi1": {
+                "name": "Digitaler Gruppeneingang"
+            },
+            "measurement_inout_go1": {
+                "name": "Digitaler Gruppenausgang"
+            },
+            "measurement_spdwr_comsoca_stt_indexed": {
+                "name": "Speedwire-Verbindungsstatus SMACOM A {index}",
+                "state": {
+                    "communication_error": "Kommunikationsfehler",
+                    "off": "Aus",
+                    "ok": "OK",
+                    "warning": "Warnung",
+                    "fault": "Fehler"
+                }
+            },
+            "measurement_upd_stt": {
+                "name": "Status des Firmware-Updates",
+                "state": {
+                    "none": "Keine",
+                    "update_successful": "Update erfolgreich",
+                    "update_failed": "Update nicht erfolgreich",
+                    "update_started": "Update gestartet",
+                    "update_in_progress": "Update wird durchgeführt"
+                }
+            },
+            "measurement_wl_acqstt": {
+                "name": "Status des WLAN-Scans",
+                "state": {
+                    "no_scan_completed": "Kein Scan durchgeführt",
+                    "scan_active": "Scan ist aktiv",
+                    "scan_failed": "Scan nicht erfolgreich",
+                    "scan_successful": "Scan erfolgreich"
+                }
+            },
+            "measurement_wl_antmod": {
+                "name": "WLAN-Antennenart",
+                "state": {
+                    "internal_antenna": "Interne Antenne",
+                    "external_antenna": "Externe Antenne"
+                }
+            },
+            "measurement_wl_connstt": {
+                "name": "WLAN-Verbindungsstatus",
+                "state": {
+                    "communication_error": "Kommunikationsfehler",
+                    "off": "Aus",
+                    "ok": "OK",
+                    "warning": "Warnung",
+                    "fault": "Fehler",
+                    "no_connection": "Keine Verbindung"
+                }
+            },
+            "measurement_wl_sigpwr": {
+                "name": "WLAN-Signalstärke"
+            },
+            "measurement_wl_softacsconnstt": {
+                "name": "Status Soft-Access-Point",
+                "state": {
+                    "off": "Aus",
+                    "ok": "OK",
+                    "on": "Ein"
+                }
+            },
+            "measurement_operation_wredex": {
+                "name": "Wirkleistungsreduzierung extern"
             }
         }
     }

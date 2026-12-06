@@ -87,12 +87,36 @@ def channel_to_translation_key(channel_id: str) -> str:
     """
     Convert a channel_id to a translation key.
 
+    array channels (e.g. "Measurement.DcMs.Watt[0]") share a single translation key for all indices,
+    which is suffixed with "_indexed" (e.g. "measurement_dcms_watt_indexed").
+    the translated name of these channels is expected to contain an "{index}" placeholder
+    (see channel_to_translation_placeholders).
+    the suffix ensures that an array channel never shares a translation key with a non-array channel
+    of the same name (e.g. "Measurement.Bat.Vol" and "Measurement.Bat.Vol[0]").
+
     :param channel_id: The channel_id of the channel.
     :return: translation key
     """
     # remove array index
     if channel_id.endswith("]"):
         bracket_start = channel_id.rfind("[")
-        channel_id = f"{channel_id[0:bracket_start]}"
+        return f"{__normalize_for_id(channel_id[0:bracket_start])}_indexed"
 
     return __normalize_for_id(channel_id)
+
+
+def channel_to_translation_placeholders(channel_id: str) -> dict[str, str]:
+    """
+    Get the translation placeholders for a channel_id.
+
+    for array channels, this contains the array index as "index" placeholder
+    (e.g. "Measurement.DcMs.Watt[1]" -> {"index": "1"}).
+
+    :param channel_id: The channel_id of the channel.
+    :return: translation placeholders, empty for non-array channels
+    """
+    if channel_id.endswith("]"):
+        bracket_start = channel_id.rfind("[")
+        return {"index": channel_id[bracket_start + 1 : -1]}
+
+    return {}
