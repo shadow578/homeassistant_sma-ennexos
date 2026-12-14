@@ -105,19 +105,19 @@
                 "name": "Blindleistung Netzverknüpfungspunkt L3"
             },
             "measurement_metering_pccms_plntw": {
-                "name": "Netzverknüfungspunkt Bezugsleistung"
+                "name": "Netzverknüpfungspunkt Bezugsleistung"
             },
             "measurement_metering_pccms_plntw_phsa": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L1"
+                "name": "Netzverknüpfungspunkt Bezugsleistung L1"
             },
             "measurement_metering_pccms_plntw_phsb": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L2"
+                "name": "Netzverknüpfungspunkt Bezugsleistung L2"
             },
             "measurement_metering_pccms_plntw_phsc": {
-                "name": "Netzverknüfungspunkt Bezugsleistung L3"
+                "name": "Netzverknüpfungspunkt Bezugsleistung L3"
             },
             "measurement_metering_pccms_plntwh": {
-                "name": "Netzverknüfungspunkt Gesamter Energiebezug"
+                "name": "Netzverknüpfungspunkt Gesamter Energiebezug"
             },
             "measurement_metering_totwhout_pv": {
                 "name": "PV-Gesamtertrag"
