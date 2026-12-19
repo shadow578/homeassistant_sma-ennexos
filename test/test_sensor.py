@@ -449,7 +449,7 @@ async def test_device_entries(
     assert entity is not None
     assert entity.device_id is not None
 
-    device = dr.async_get(entity.device_id)
+    device = dr.async_get(entity.device_id, include_child_devices=False)
     assert device is not None
 
     assert device.name == "Component 1"
@@ -465,7 +465,7 @@ async def test_device_entries(
     assert entity is not None
     assert entity.device_id is not None
 
-    device = dr.async_get(entity.device_id)
+    device = dr.async_get(entity.device_id, include_child_devices=False)
     assert device is not None
 
     assert device.name == "Component 2"
