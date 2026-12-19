@@ -30,6 +30,6 @@ jobs:
           zip sma_ennexos.zip -r ./
 
       - name: "Upload the ZIP file to the release"
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # 3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # 3.0.5
         with:
           files: ${{ github.workspace }}/custom_components/sma_ennexos/sma_ennexos.zip
