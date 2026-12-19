@@ -3,6 +3,7 @@
 from custom_components.sma_ennexos.util import (
     channel_parts_to_entity_id,
     channel_to_translation_key,
+    channel_to_translation_placeholders,
 )
 
 
@@ -83,12 +84,34 @@ def test_channel_id_to_translation_key():
         == "measurement_metering_gridms_totwin_bat"
     )
 
-    # array channel drops index
+    # array channel drops index and gets a "_indexed" suffix
     assert (
         channel_to_translation_key("Measurement.DcMs.Watt[0]")
-        == "measurement_dcms_watt"
+        == "measurement_dcms_watt_indexed"
     )
     assert (
         channel_to_translation_key("Measurement.DcMs.Watt[1]")
-        == "measurement_dcms_watt"
+        == "measurement_dcms_watt_indexed"
     )
+    assert (
+        channel_to_translation_key("Measurement.DcMs.Watt[]")
+        == "measurement_dcms_watt_indexed"
+    )
+
+    # array and non-array channel of the same name do not share a translation key
+    assert channel_to_translation_key(
+        "Measurement.Bat.Vol"
+    ) != channel_to_translation_key("Measurement.Bat.Vol[0]")
+
+
+def test_channel_to_translation_placeholders():
+    """Test array channels provide their index as translation placeholder."""
+    assert channel_to_translation_placeholders("Measurement.DcMs.Watt[0]") == {
+        "index": "0"
+    }
+    assert channel_to_translation_placeholders("Measurement.DcMs.Watt[12]") == {
+        "index": "12"
+    }
+
+    # non-array channel has no placeholders
+    assert channel_to_translation_placeholders("Measurement.GridMs.TotW") == {}

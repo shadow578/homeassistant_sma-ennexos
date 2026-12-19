@@ -156,7 +156,8 @@
                     "calibration": "Calibration",
                     "warning": "Warning",
                     "waiting_for_dc_start_condition": "Waiting for DC Start Condition",
-                    "waiting_for_grid_voltage": "Waiting for Grid Voltage"
+                    "waiting_for_grid_voltage": "Waiting for Grid Voltage",
+                    "fault": "Fault"
                 }
             },
             "measurement_operation_wmaxinlimnom": {
@@ -240,6 +241,9 @@
             "measurement_bat_amp": {
                 "name": "Battery Current"
             },
+            "measurement_bat_amp_indexed": {
+                "name": "Battery Current {index}"
+            },
             "measurement_bat_chastt": {
                 "name": "Battery Charge State"
             },
@@ -274,22 +278,34 @@
                 "name": "Minimum Battery Temperature"
             },
             "measurement_bat_diag_totahin": {
-                "name": "Total Battery charge Current"
+                "name": "Total Battery Charge (Ah)"
             },
             "measurement_bat_diag_totahout": {
-                "name": "Total Battery discharge Current"
+                "name": "Total Battery Discharge (Ah)"
             },
             "measurement_bat_diag_volmax": {
                 "name": "Maximum Battery Voltage"
             },
+            "measurement_bat_diag_volmax_indexed": {
+                "name": "Maximum Battery Voltage {index}"
+            },
             "measurement_bat_tmpval": {
                 "name": "Battery Temperature"
+            },
+            "measurement_bat_tmpval_indexed": {
+                "name": "Battery Temperature {index}"
             },
             "measurement_bat_vol": {
                 "name": "Battery Voltage"
             },
+            "measurement_bat_vol_indexed": {
+                "name": "Battery Voltage {index}"
+            },
             "measurement_coolsys_inverter_tmpval": {
                 "name": "Inverter Temperature"
+            },
+            "measurement_coolsys_inverter_tmpval_indexed": {
+                "name": "Inverter Temperature {index}"
             },
             "measurement_coolsys_tr_tmpval": {
                 "name": "Transformer Temperature"
@@ -381,17 +397,17 @@
             "measurement_gridms_totpfeei": {
                 "name": "EEI Displacement Power Factor"
             },
-            "measurement_dcms_vol": {
-                "name": "DC Voltage"
+            "measurement_dcms_vol_indexed": {
+                "name": "DC Voltage {index}"
             },
-            "measurement_dcms_amp": {
-                "name": "DC Current"
+            "measurement_dcms_amp_indexed": {
+                "name": "DC Current {index}"
             },
-            "measurement_dcms_watt": {
-                "name": "DC Power"
+            "measurement_dcms_watt_indexed": {
+                "name": "DC Power {index}"
             },
-            "measurement_dcms_totdcencntwh": {
-                "name": "Energy released by string"
+            "measurement_dcms_totdcencntwh_indexed": {
+                "name": "Energy released by string {index}"
             },
             "measurement_bat_availbatchrgwh": {
                 "name": "Remaining available charging energy of the battery"
@@ -399,71 +415,80 @@
             "measurement_bat_availbatdschwh": {
                 "name": "Remaining available discharge energy of the battery"
             },
-            "measurement_bat_celvolmax": {
-                "name": "Highest measured cell voltage"
+            "measurement_bat_celvolmax_indexed": {
+                "name": "Highest measured cell voltage {index}"
             },
-            "measurement_bat_celvolmin": {
-                "name": "Lowest measured cell voltage"
+            "measurement_bat_celvolmin_indexed": {
+                "name": "Lowest measured cell voltage {index}"
             },
-            "measurement_bat_celvolsum": {
-                "name": "Sum of cell voltages"
+            "measurement_bat_celvolsum_indexed": {
+                "name": "Sum of cell voltages {index}"
             },
-            "measurement_bat_chaampsptdmd": {
-                "name": "Maximum charging current"
+            "measurement_bat_chaampsptdmd_indexed": {
+                "name": "Maximum charging current {index}"
             },
-            "measurement_bat_chasttarr": {
-                "name": "Current battery state of charge"
+            "measurement_bat_chasttarr_indexed": {
+                "name": "Current battery state of charge {index}"
             },
-            "measurement_bat_chavolsptdmd": {
-                "name": "End-of-charge voltage"
+            "measurement_bat_chavolsptdmd_indexed": {
+                "name": "End-of-charge voltage {index}"
             },
-            "measurement_bat_dschampsptdmd": {
-                "name": "Maximum discharging current"
+            "measurement_bat_dschampsptdmd_indexed": {
+                "name": "Maximum discharging current {index}"
             },
-            "measurement_bat_dschvolsptdmd": {
-                "name": "End-of-discharge voltage"
+            "measurement_bat_dschvolsptdmd_indexed": {
+                "name": "End-of-discharge voltage {index}"
             },
-            "measurement_bat_opstt": {
-                "name": "Battery operating status"
+            "measurement_bat_opstt_indexed": {
+                "name": "Battery operating status {index}",
+                "state": {
+                    "off": "Off",
+                    "charge_battery": "Charge Battery",
+                    "discharge_battery": "Discharge Battery",
+                    "battery_standby": "Battery Standby",
+                    "battery_management_update": "Battery Management System Update",
+                    "battery_management_update_failed": "Battery Management System Update failed",
+                    "new_battery_detected": "New Battery detected"
+                }
             },
-            "measurement_bat_optms": {
-                "name": "Total battery runtime"
+            "measurement_bat_optms_indexed": {
+                "name": "Total battery runtime {index}"
             },
             "measurement_batchrg_actbatchrg": {
                 "name": "Charge of current battery"
             },
-            "measurement_batchrg_actbatchrgarr": {
-                "name": "Charge of current battery"
+            "measurement_batchrg_actbatchrgarr_indexed": {
+                "name": "Charge of current battery {index}"
             },
             "measurement_batchrg_batchrg": {
                 "name": "Battery charge"
             },
-            "measurement_batchrg_batchrgarr": {
-                "name": "Battery charge"
+            "measurement_batchrg_batchrgarr_indexed": {
+                "name": "Battery charge {index}"
             },
             "measurement_batchrg_curbatcha": {
                 "name": "Present battery charge"
             },
-            "measurement_batchrg_curbatchaarr": {
-                "name": "Present battery charge"
+            "measurement_batchrg_curbatchaarr_indexed": {
+                "name": "Present battery charge {index}"
             },
             "measurement_batdsch_actbatdsch": {
                 "name": "Battery discharge of current battery"
             },
-            "measurement_batdsch_actbatdscharr": {
-                "name": "Battery discharge of current battery"
+            "measurement_batdsch_actbatdscharr_indexed": {
+                "name": "Battery discharge of current battery {index}"
             },
             "measurement_batdsch_batdsch": {
                 "name": "Battery discharge"
             },
-            "measurement_batdsch_batdscharr": {
-                "name": "Battery discharge"
+            "measurement_batdsch_batdscharr_indexed": {
+                "name": "Battery discharge {index}"
             },
             "measurement_batdsch_curbatdsch": {
                 "name": "Present battery discharge"
             },
-            "measurement_batdsch_curbatdscharr": {
-                "name": "Present battery discharge"
+            "measurement_batdsch_curbatdscharr_indexed": {
+                "name": "Present battery discharge {index}"
             },
             "measurement_epsms_amp": {
                 "name": "Current EPS (Emergency Power Supply)"
@@ -511,7 +536,8 @@
                     "calibration": "Calibration",
                     "warning": "Warning",
                     "waiting_for_dc_start_condition": "Waiting for DC Start Condition",
-                    "waiting_for_grid_voltage": "Waiting for Grid Voltage"
+                    "waiting_for_grid_voltage": "Waiting for Grid Voltage",
+                    "fault": "Fault"
                 }
             },
             "measurement_portal_ennexos_connstt": {
@@ -531,6 +557,265 @@
                     "ok": "OK",
                     "warning": "Warning"
                 }
+            },
+            "measurement_gridms_phv_phsa2b": {
+                "name": "Voltage L1-L2"
+            },
+            "measurement_gridms_phv_phsb2c": {
+                "name": "Voltage L2-L3"
+            },
+            "measurement_gridms_phv_phsc2a": {
+                "name": "Voltage L3-L1"
+            },
+            "measurement_gridms_tota": {
+                "name": "Grid Current"
+            },
+            "measurement_gridms_totva": {
+                "name": "Grid Apparent Power"
+            },
+            "measurement_gridms_va_phsa": {
+                "name": "Apparent Power L1"
+            },
+            "measurement_gridms_va_phsb": {
+                "name": "Apparent Power L2"
+            },
+            "measurement_gridms_va_phsc": {
+                "name": "Apparent Power L3"
+            },
+            "measurement_gridms_var_phsa": {
+                "name": "Reactive Power L1"
+            },
+            "measurement_gridms_var_phsb": {
+                "name": "Reactive Power L2"
+            },
+            "measurement_gridms_var_phsc": {
+                "name": "Reactive Power L3"
+            },
+            "measurement_gridms_w_phsa": {
+                "name": "Power L1"
+            },
+            "measurement_gridms_w_phsb": {
+                "name": "Power L2"
+            },
+            "measurement_gridms_w_phsc": {
+                "name": "Power L3"
+            },
+            "measurement_gridms_totpfext": {
+                "name": "Excitation Type of cos φ",
+                "state": {
+                    "overexcited": "Overexcited",
+                    "underexcited": "Underexcited"
+                }
+            },
+            "measurement_gridms_grityp": {
+                "name": "Grid Type"
+            },
+            "measurement_gridguard_cntry": {
+                "name": "Country Standard"
+            },
+            "measurement_metering_dywhout": {
+                "name": "Daily Yield"
+            },
+            "measurement_bat_diag_actlcapacnomarr_indexed": {
+                "name": "Current Battery Capacity {index}"
+            },
+            "measurement_bat_remctl_remctlstt_indexed": {
+                "name": "Battery Remote Control Status {index}",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
+            },
+            "measurement_bat_tmpvalmax_indexed": {
+                "name": "Highest measured Battery Temperature {index}"
+            },
+            "measurement_bat_tmpvalmin_indexed": {
+                "name": "Lowest measured Battery Temperature {index}"
+            },
+            "measurement_operation_bat_health": {
+                "name": "Battery Health Status",
+                "state": {
+                    "communication_error": "Communication Error",
+                    "off": "Off",
+                    "ok": "OK",
+                    "warning": "Warning",
+                    "fault": "Fault"
+                }
+            },
+            "measurement_operation_bat_health_indexed": {
+                "name": "Battery Health Status {index}",
+                "state": {
+                    "communication_error": "Communication Error",
+                    "off": "Off",
+                    "ok": "OK",
+                    "warning": "Warning",
+                    "fault": "Fault"
+                }
+            },
+            "measurement_operation_bckstt": {
+                "name": "Backup Mode Status",
+                "state": {
+                    "off": "Off",
+                    "grid_mode": "Grid Mode",
+                    "offgrid_operation": "Off-grid Operation",
+                    "backup_not_available": "Backup not available",
+                    "backup_operation": "Backup Operation"
+                }
+            },
+            "measurement_operation_drtstt": {
+                "name": "Reason for Derating",
+                "state": {
+                    "overtemperature": "Overtemperature",
+                    "not_active": "Not active",
+                    "max_power": "Derating due to max. Power",
+                    "frequency_deviation": "Frequency Deviation",
+                    "pv_current": "Derating due to PV Current",
+                    "voltage_deviation": "Voltage Deviation",
+                    "ac_current_limitation": "Derating due to AC Current Limitation",
+                    "max_apparent_power": "Derating due to max. Apparent Power"
+                }
+            },
+            "measurement_operation_evt_dsc": {
+                "name": "Event Fault Correction Measure"
+            },
+            "measurement_operation_evt_msg": {
+                "name": "Event Message"
+            },
+            "measurement_operation_evt_evtno": {
+                "name": "Event Number"
+            },
+            "measurement_operation_evtcntusr": {
+                "name": "Number of Events for User"
+            },
+            "measurement_operation_griswstt": {
+                "name": "Grid Relay Status",
+                "state": {
+                    "closed": "Closed",
+                    "open": "Open"
+                }
+            },
+            "measurement_operation_healthstt_alm": {
+                "name": "Nominal Power in Fault State"
+            },
+            "measurement_operation_healthstt_ok": {
+                "name": "Nominal Power in Ok State"
+            },
+            "measurement_operation_healthstt_wrn": {
+                "name": "Nominal Power in Warning State"
+            },
+            "measurement_operation_opstt": {
+                "name": "General Operating Status",
+                "state": {
+                    "off": "Off",
+                    "activated": "Activated",
+                    "standby": "Standby",
+                    "locked": "Locked"
+                }
+            },
+            "measurement_operation_pvgriconn": {
+                "name": "Plant Mains Connection",
+                "state": {
+                    "separated": "Separated",
+                    "public_grid": "Public Electricity Mains",
+                    "island_grid": "Island Mains"
+                }
+            },
+            "measurement_operation_rstrlokstt": {
+                "name": "Block Status",
+                "state": {
+                    "none": "None",
+                    "locked": "Locked",
+                    "blocked_after_error": "Blocked after Error"
+                }
+            },
+            "measurement_operation_runstt": {
+                "name": "Operating Status",
+                "state": {
+                    "mpp": "MPP",
+                    "stop": "Stop",
+                    "constant_voltage": "Constant Voltage",
+                    "fault": "Fault",
+                    "waiting_for_pv_voltage": "Waiting for PV Voltage",
+                    "start": "Start",
+                    "shut_down": "Shut down",
+                    "waiting_for_utility": "Waiting for Utility Company",
+                    "stand_alone_operation": "Stand-alone Operation",
+                    "derating": "Derating"
+                }
+            },
+            "measurement_operation_standbystt": {
+                "name": "Standby Status",
+                "state": {
+                    "none": "None",
+                    "standby": "Standby"
+                }
+            },
+            "measurement_inout_gi1": {
+                "name": "Digital Group Input"
+            },
+            "measurement_inout_go1": {
+                "name": "Digital Group Output"
+            },
+            "measurement_spdwr_comsoca_stt_indexed": {
+                "name": "Speedwire Connection Status SMACOM A {index}",
+                "state": {
+                    "communication_error": "Communication Error",
+                    "off": "Off",
+                    "ok": "OK",
+                    "warning": "Warning",
+                    "fault": "Fault"
+                }
+            },
+            "measurement_upd_stt": {
+                "name": "Firmware Update Status",
+                "state": {
+                    "none": "None",
+                    "update_successful": "Update successful",
+                    "update_failed": "Update failed",
+                    "update_started": "Update started",
+                    "update_in_progress": "Update in progress"
+                }
+            },
+            "measurement_wl_acqstt": {
+                "name": "WiFi Scan Status",
+                "state": {
+                    "no_scan_completed": "No Scan completed",
+                    "scan_active": "Scan active",
+                    "scan_failed": "Scan failed",
+                    "scan_successful": "Scan successful"
+                }
+            },
+            "measurement_wl_antmod": {
+                "name": "WiFi Antenna Type",
+                "state": {
+                    "internal_antenna": "Internal Antenna",
+                    "external_antenna": "External Antenna"
+                }
+            },
+            "measurement_wl_connstt": {
+                "name": "WiFi Connection Status",
+                "state": {
+                    "communication_error": "Communication Error",
+                    "off": "Off",
+                    "ok": "OK",
+                    "warning": "Warning",
+                    "fault": "Fault",
+                    "no_connection": "No Connection"
+                }
+            },
+            "measurement_wl_sigpwr": {
+                "name": "WiFi Signal Strength"
+            },
+            "measurement_wl_softacsconnstt": {
+                "name": "Soft Access Point Status",
+                "state": {
+                    "off": "Off",
+                    "ok": "OK",
+                    "on": "On"
+                }
+            },
+            "measurement_operation_wredex": {
+                "name": "External Active Power Reduction"
             }
         }
     }

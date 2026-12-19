@@ -1,5 +1,6 @@
 """Test sma-ennexos sensor component."""
 
+import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.helpers import device_registry, entity_registry
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -718,3 +719,252 @@ async def test_sensor_unknown_channels_disabled_by_default(
     entry = er.async_get("sensor.component_1_channel1")
     assert entry
     assert entry.disabled_by is entity_registry.RegistryEntryDisabler.INTEGRATION
+
+
+@pytest.mark.parametrize(
+    ("known_channel", "expected_device_class", "expected_unit", "expected_state_class"),
+    [
+        # apparent power is VA, not var
+        (
+            KnownChannelEntry(device_kind=SMADeviceKind.GRID, unit=SMAUnit.VOLT_AMPERE),
+            SensorDeviceClass.APPARENT_POWER,
+            "VA",
+            SensorStateClass.MEASUREMENT,
+        ),
+        # ampere hours have no device class in homeassistant
+        (
+            KnownChannelEntry(
+                device_kind=SMADeviceKind.BATTERY,
+                unit=SMAUnit.AMPERE_HOUR,
+                cumulative_mode=SMACumulativeMode.TOTAL,
+            ),
+            None,
+            "Ah",
+            SensorStateClass.TOTAL_INCREASING,
+        ),
+        # durations
+        (
+            KnownChannelEntry(device_kind=SMADeviceKind.OTHER, unit=SMAUnit.SECONDS),
+            SensorDeviceClass.DURATION,
+            "s",
+            SensorStateClass.MEASUREMENT,
+        ),
+        # energy that is not a counter is stored energy
+        (
+            KnownChannelEntry(
+                device_kind=SMADeviceKind.BATTERY, unit=SMAUnit.WATT_HOUR
+            ),
+            SensorDeviceClass.ENERGY_STORAGE,
+            "Wh",
+            SensorStateClass.MEASUREMENT,
+        ),
+        # min / max values are measurements
+        (
+            KnownChannelEntry(
+                device_kind=SMADeviceKind.BATTERY,
+                unit=SMAUnit.CELSIUS,
+                cumulative_mode=SMACumulativeMode.MAXIMUM,
+            ),
+            SensorDeviceClass.TEMPERATURE,
+            "°C",
+            SensorStateClass.MEASUREMENT,
+        ),
+        # codes have no unit and no statistics
+        (
+            KnownChannelEntry(device_kind=SMADeviceKind.OTHER, unit=SMAUnit.CODE),
+            None,
+            None,
+            None,
+        ),
+    ],
+)
+async def test_sensor_known_channel_units(
+    hass,
+    mock_sma_client,
+    mock_known_channels,
+    known_channel: KnownChannelEntry,
+    expected_device_class: SensorDeviceClass | None,
+    expected_unit: str | None,
+    expected_state_class: SensorStateClass | None,
+):
+    """Test units are mapped to the correct device class, unit and state class."""
+    _, known_channels = mock_known_channels
+
+    mock_sma_client.components = [
+        ComponentInfo(
+            component_id="mock_inverter",
+            component_type="Inverter",
+            name="Mock Inverter",
+        )
+    ]
+    mock_sma_client.measurements = [
+        ChannelValues(
+            component_id="mock_inverter",
+            channel_id="Mock.Measurement.Value",
+            values=[TimeValuePair(time="2024-02-01T11:25:46Z", value=42)],
+        )
+    ]
+    known_channels["Mock.Measurement.Value"] = known_channel
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        entry_id="MOCK",
+        data={
+            CONF_HOST: "sma.local",
+            CONF_USERNAME: "user",
+            CONF_PASSWORD: "password",
+            CONF_USE_SSL: False,
+            CONF_VERIFY_SSL: True,
+        },
+    )
+    config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.mock_inverter_mock_measurement_value")
+    assert state
+    assert state.attributes.get("device_class") == expected_device_class
+    assert state.attributes.get("unit_of_measurement") == expected_unit
+    assert state.attributes.get("state_class") == expected_state_class
+
+
+async def test_sensor_array_channel_name_includes_index(
+    hass,
+    mock_sma_client,
+):
+    """Test array channels (e.g. DC inputs) get their index in the entity name."""
+    mock_sma_client.components = [
+        ComponentInfo(
+            component_id="mock_inverter",
+            component_type="Inverter",
+            name="Mock Inverter",
+        )
+    ]
+    mock_sma_client.measurements = [
+        ChannelValues(
+            component_id="mock_inverter",
+            channel_id=f"Measurement.DcMs.Watt[{i}]",
+            values=[TimeValuePair(time="2024-02-01T11:25:46Z", value=100.0 * i)],
+        )
+        for i in range(3)
+    ]
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        entry_id="MOCK",
+        data={
+            CONF_HOST: "sma.local",
+            CONF_USERNAME: "user",
+            CONF_PASSWORD: "password",
+            CONF_USE_SSL: False,
+            CONF_VERIFY_SSL: True,
+        },
+    )
+    config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    for i in range(3):
+        state = hass.states.get(f"sensor.mock_inverter_measurement_dcms_watt_{i}")
+        assert state
+        assert state.attributes["friendly_name"] == f"Mock Inverter DC Power {i}"
+
+
+async def test_sensor_battery_operating_status(
+    hass,
+    mock_sma_client,
+):
+    """Test battery operating status maps charge / discharge states (values seen on Tripower Hybrid X)."""
+    mock_sma_client.components = [
+        ComponentInfo(
+            component_id="mock_inverter",
+            component_type="Inverter",
+            name="Mock Inverter",
+        )
+    ]
+    mock_sma_client.measurements = [
+        ChannelValues(
+            component_id="mock_inverter",
+            channel_id="Measurement.Bat.OpStt[0]",
+            values=[TimeValuePair(time="2024-02-01T11:25:46Z", value=2293)],
+        )
+    ]
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        entry_id="MOCK",
+        data={
+            CONF_HOST: "sma.local",
+            CONF_USERNAME: "user",
+            CONF_PASSWORD: "password",
+            CONF_USE_SSL: False,
+            CONF_VERIFY_SSL: True,
+        },
+    )
+    config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.mock_inverter_measurement_bat_opstt_0")
+    assert state
+    assert state.state == "discharge_battery"
+    assert state.attributes["enum_value"] == 2293
+    assert (
+        state.attributes["friendly_name"] == "Mock Inverter Battery operating status 0"
+    )
+
+    # options must not contain duplicates, even if multiple SMA values map to the same state
+    options = state.attributes["options"]
+    assert len(options) == len(set(options))
+    assert "charge_battery" in options
+
+
+async def test_sensor_known_channel_enum_none_value(
+    hass,
+    mock_sma_client,
+    mock_known_channels,
+    caplog,
+):
+    """Test enum sensors without a value report 'unknown' without logging a warning."""
+    _, known_channels = mock_known_channels
+
+    mock_sma_client.components = [
+        ComponentInfo(
+            component_id="mock_inverter",
+            component_type="Inverter",
+            name="Mock Inverter",
+        )
+    ]
+    mock_sma_client.measurements = [
+        ChannelValues(
+            component_id="mock_inverter",
+            channel_id="Mock.Measurement.Status",
+            values=[TimeValuePair(time="2024-02-01T11:25:46Z", value=None)],
+        )
+    ]
+    known_channels["Mock.Measurement.Status"] = KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        enum_values={0: "mock-enum-0"},
+    )
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        entry_id="MOCK",
+        data={
+            CONF_HOST: "sma.local",
+            CONF_USERNAME: "user",
+            CONF_PASSWORD: "password",
+            CONF_USE_SSL: False,
+            CONF_VERIFY_SSL: True,
+        },
+    )
+    config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.mock_inverter_mock_measurement_status")
+    assert state
+    assert state.state == "unknown"
+    assert state.attributes["enum_value"] is None
+    assert "value is not an int" not in caplog.text

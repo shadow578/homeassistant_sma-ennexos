@@ -14,6 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
+    UnitOfApparentPower,
     UnitOfElectricCurrent,
     UnitOfElectricPotential,
     UnitOfEnergy,
@@ -40,6 +41,7 @@ from .sma.model import ComponentInfo
 from .util import (
     channel_parts_to_entity_id,
     channel_to_translation_key,
+    channel_to_translation_placeholders,
 )
 
 
@@ -183,8 +185,12 @@ class SMASensor(SMAEntity, SensorEntity):
             self._attr_extra_state_attributes = {"enum_value": value}
 
             # enum values are always ints
-            # fallback to raw value if no enum value found or invalid
-            if isinstance(value, int):
+            # fallback to raw value if no enum value found or invalid.
+            # no value (None) is expected (e.g. channel currently not available) and
+            # results in state 'unknown' without logging a warning on every update.
+            if value is None:
+                pass
+            elif isinstance(value, int):
                 value = self.enum_values.get(value, None)
             else:
                 LOGGER.warning(
@@ -225,6 +231,18 @@ class SMASensor(SMAEntity, SensorEntity):
                 known_channel.cumulative_mode
             )
 
+            # an energy value that is not a counter (e.g. energy left in the battery)
+            # is a stored energy. device class ENERGY only allows TOTAL / TOTAL_INCREASING.
+            if (
+                device_class == SensorDeviceClass.ENERGY
+                and state_class == SensorStateClass.MEASUREMENT
+            ):
+                device_class = SensorDeviceClass.ENERGY_STORAGE
+
+            # codes are not measurements, so no long-term statistics should be kept
+            if known_channel.unit == SMAUnit.CODE:
+                state_class = None
+
             suggested_display_precision = self.__unit_to_display_precision(
                 known_channel.unit
             )
@@ -245,8 +263,8 @@ class SMASensor(SMAEntity, SensorEntity):
                     self.enum_values = {}
 
                 # for enum sensors, options attribute should be a list of
-                # all possible values
-                self._attr_options = list(self.enum_values.values())
+                # all possible values. multiple SMA values may map to the same option.
+                self._attr_options = list(dict.fromkeys(self.enum_values.values()))
 
             # device class ENUM requires state class to be None
             if device_class == SensorDeviceClass.ENUM:
@@ -294,6 +312,12 @@ class SMASensor(SMAEntity, SensorEntity):
         # required for using translation_key
         self._attr_has_entity_name = is_known_channel
 
+        # array channels include their index in the name (e.g. "DC Power 0")
+        if is_known_channel:
+            self._attr_translation_placeholders = channel_to_translation_placeholders(
+                self.channel_id
+            )
+
     def __device_kind_to_icon(self, device_kind: SMADeviceKind) -> str:
         """SMADeviceKind to mdi icon."""
         if device_kind == SMADeviceKind.GRID:
@@ -320,10 +344,6 @@ class SMASensor(SMAEntity, SensorEntity):
         if channel_id == "Measurement.Bat.ChaStt":
             # battery SoC has its own device class
             return (SensorDeviceClass.BATTERY, PERCENTAGE)
-        if channel_id == "Measurement.Bat.Diag.StatTm":
-            # battery operating time is overwritten to device class DURATION
-            return (SensorDeviceClass.DURATION, UnitOfTime.SECONDS)
-
         # handle by channel unit
         if channel_unit == SMAUnit.VOLT:
             return (SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT)
@@ -342,8 +362,13 @@ class SMASensor(SMAEntity, SensorEntity):
                 SensorDeviceClass.REACTIVE_POWER,
                 UnitOfReactivePower.VOLT_AMPERE_REACTIVE,
             )
+        if channel_unit == SMAUnit.VOLT_AMPERE:
+            return (SensorDeviceClass.APPARENT_POWER, UnitOfApparentPower.VOLT_AMPERE)
+        if channel_unit == SMAUnit.AMPERE_HOUR:
+            # homeassistant has no device class for electric charge
+            return (None, "Ah")
         if channel_unit == SMAUnit.SECONDS:
-            return (None, UnitOfTime.SECONDS)
+            return (SensorDeviceClass.DURATION, UnitOfTime.SECONDS)
         if channel_unit == SMAUnit.PERCENT:
             return (None, PERCENTAGE)
         if channel_unit == SMAUnit.POWER_FACTOR:
@@ -366,33 +391,33 @@ class SMASensor(SMAEntity, SensorEntity):
         if cumulative_mode == SMACumulativeMode.TOTAL:
             return SensorStateClass.TOTAL_INCREASING
 
-        # min / max are modeled as TOTAL, since minimum can decrease
-        if cumulative_mode == SMACumulativeMode.MINIMUM:
-            return SensorStateClass.TOTAL
-        if cumulative_mode == SMACumulativeMode.MAXIMUM:
-            return SensorStateClass.TOTAL
-
+        # min / max values (e.g. maximum battery temperature) are measurements.
+        # homeassistant does not allow state class TOTAL for e.g. temperature or voltage
         return SensorStateClass.MEASUREMENT
 
     def __unit_to_display_precision(self, unit: SMAUnit) -> int | None:
         """SMAUnit to display precision."""
         if (
-            unit == SMAUnit.VOLT
-            or unit == SMAUnit.AMPERE
-            or unit == SMAUnit.WATT
+            unit == SMAUnit.WATT
             or unit == SMAUnit.WATT_HOUR
-            or unit == SMAUnit.HERTZ
             or unit == SMAUnit.VOLT_AMPERE_REACTIVE
+            or unit == SMAUnit.VOLT_AMPERE
+            or unit == SMAUnit.AMPERE_HOUR
             or unit == SMAUnit.SECONDS
         ):
             # display no decimal places
             return 0
 
-        if unit == SMAUnit.CELSIUS:
+        if unit == SMAUnit.CELSIUS or unit == SMAUnit.VOLT:
             # display one decimal place
             return 1
 
-        if unit == SMAUnit.PERCENT or unit == SMAUnit.POWER_FACTOR:
+        if (
+            unit == SMAUnit.PERCENT
+            or unit == SMAUnit.POWER_FACTOR
+            or unit == SMAUnit.AMPERE
+            or unit == SMAUnit.HERTZ
+        ):
             # display two decimal places
             return 2
 
