@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.sma_ennexos.const import DOMAIN
 from custom_components.sma_ennexos.coordinator import SMADataCoordinator

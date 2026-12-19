@@ -2,8 +2,8 @@
 name = "homeassistant_sma_ennexos"
 version = "0.0.0"
 dependencies = [
-  "homeassistant==2026.10.4",
-  "pytest-homeassistant-custom-component==0.13.375",
+  "homeassistant==2026.11.0",
+  "pytest-homeassistant==2026.11.0",
   "pytest==9.0.3",
   "colorlog>=6.12.0",
   "ruff>=0.17.8",
@@ -22,6 +22,7 @@ build-backend = "setuptools.build_meta"
 testpaths = ["test"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
 
 [tool.ruff]
 target-version = "py314"
