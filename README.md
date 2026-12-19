@@ -24,6 +24,10 @@ These devices are known to be compatible.
 
 ## HACS (recommended)
 
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=shadow578&repository=homeassistant_sma-ennexos)
+
+or manually add the repository to HACS:
+
 1. Add `https://github.com/shadow578/homeassistant_sma-ennexos` as a custom repository, choose `Integration` as Category and add.
 2. In the HACS UI, search for `SMA ennexOS` and install it.
 3. Restart Home Assistant
