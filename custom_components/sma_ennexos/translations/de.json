@@ -816,6 +816,115 @@
             },
             "measurement_operation_wredex": {
                 "name": "Wirkleistungsreduzierung extern"
+            },
+            "measurement_inverter_curwctldrknom": {
+                "name": "PV-Leistungsbegrenzung über Kommunikation für Direktvermarktung"
+            },
+            "measurement_metering_pccms_plnthz": {
+                "name": "Netzfrequenz am Netzanschlusspunkt"
+            },
+            "measurement_operation_dmd_wctl": {
+                "name": "Aktuelle Vorgabe Wirkleistungsbegrenzung P"
+            },
+            "measurement_operation_ems_curstrat": {
+                "name": "Aktuelle Energiemanagement Strategie",
+                "state": {
+                    "battery_reserve_from_pv_excess": "Batterie-Reserve (aus PV Überschuss)"
+                }
+            },
+            "measurement_operation_ems_emssrc": {
+                "name": "Aktuelle Quelle Energiemanagement",
+                "state": {
+                    "local_energy_management": "Lokales Energiemanagement"
+                }
+            },
+            "measurement_operation_ems_health": {
+                "name": "Betriebszustand des Energiemanagements",
+                "state": {
+                    "communication_error": "Kommunikationsfehler",
+                    "off": "Aus",
+                    "ok": "OK",
+                    "warning": "Warnung",
+                    "fault": "Fehler"
+                }
+            },
+            "measurement_operation_nbrqodstt": {
+                "name": "Anzahl der Wechselrichter im Status Q on Demand"
+            },
+            "measurement_operation_nbrrunstt": {
+                "name": "Anzahl der Wechselrichter im Status Run"
+            },
+            "measurement_operation_nbrstopstt": {
+                "name": "Anzahl der Wechselrichter im Status Stopp"
+            },
+            "measurement_operation_nbrwaitstt": {
+                "name": "Anzahl der Wechselrichter im Status Warten"
+            },
+            "measurement_operation_varctlvol_volpu": {
+                "name": "Spannung (per Unit) für Blindleistungsregelung"
+            },
+            "measurement_plnt_capacrtgwh": {
+                "name": "Nennkapazität der Anlage"
+            },
+            "measurement_plnt_frs_aval": {
+                "name": "Verfügbarkeit Schnellreserve für Speichereinheit (FRS)",
+                "state": {
+                    "yes": "Ja",
+                    "no": "Nein"
+                }
+            },
+            "measurement_plnt_totavalcha": {
+                "name": "Freie Kapazität der Anlage"
+            },
+            "measurement_plnt_totavaldsch": {
+                "name": "Abrufbare Ladung der Anlage"
+            },
+            "measurement_plntctl_actpwrctlstt": {
+                "name": "Wirkleistungsverfahren auf Anlagenebene aktiv",
+                "state": {
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "measurement_plntctl_devmstmoutdetcnt": {
+                "name": "Anzahl der detektierten Kommunikationstimeouts von Gerätemesswerten"
+            },
+            "measurement_plntctl_explntctltmoutdetcnt": {
+                "name": "Anzahl der detektierten Kommunikationstimeouts zu überlagerten Anlagensteuergeräten"
+            },
+            "measurement_plntctl_gnerrreas": {
+                "name": "Grund für Diesel Generator Fehler"
+            },
+            "measurement_plntctl_gridmstmoutdetcnt": {
+                "name": "Anzahl der detektierten Kommunikationstimeouts von Zählermesswerten"
+            },
+            "measurement_plntctl_reactpwrctlstt": {
+                "name": "Blindleistungsverfahren auf Anlagenebene aktiv",
+                "state": {
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "measurement_metering_gridms_avgpf": {
+                "name": "Durchschnittlicher Leistungsfaktor"
+            },
+            "measurement_metering_gridms_hz": {
+                "name": "Netzfrequenz"
+            },
+            "measurement_metering_gridms_phv_avgll": {
+                "name": "Durchschnittliche Netzspannung Außenleiter gegen Außenleiter"
+            },
+            "measurement_metering_gridms_phv_maxll": {
+                "name": "Maximale Netzspannung Außenleiter gegen Außenleiter"
+            },
+            "measurement_metering_gridms_phv_phsa2b": {
+                "name": "Netzspannung Phase L1 gegen L2"
+            },
+            "measurement_metering_gridms_phv_phsb2c": {
+                "name": "Netzspannung Phase L2 gegen L3"
+            },
+            "measurement_metering_gridms_phv_phsc2a": {
+                "name": "Netzspannung Phase L3 gegen L1"
             }
         }
     }

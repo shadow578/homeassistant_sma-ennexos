@@ -218,6 +218,22 @@ __SOFT_ACCESS_POINT_STATUS_ENUM_VALUES = {
     308: "on",
 }
 
+# NOTE: the enum values below were observed on a Sunny Tripower Hybrid X 10 system.
+# only values marked as "seen" are validated.
+
+__EMS_STRATEGY_ENUM_VALUES = {
+    6646: "battery_reserve_from_pv_excess",  # seen
+}
+
+__EMS_SOURCE_ENUM_VALUES = {
+    6629: "local_energy_management",  # seen
+}
+
+__YES_NO_ENUM_VALUES = {
+    1129: "yes",
+    1130: "no",  # seen
+}
+
 
 @dataclass
 class KnownChannelEntry:
@@ -1138,6 +1154,144 @@ __KNOWN_CHANNELS: dict[
         unit=SMAUnit.ENUM,
         category=SMAChannelCategory.DIAGNOSTIC,
         enum_values=__SOFT_ACCESS_POINT_STATUS_ENUM_VALUES,
+    ),
+    # Sunny Tripower Hybrid X 10
+    "Measurement.Inverter.CurWCtlDrkNom": KnownChannelEntry(
+        device_kind=SMADeviceKind.PV,
+        unit=SMAUnit.PERCENT,
+    ),
+    "Measurement.Metering.PCCMs.PlntHz": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.HERTZ,
+    ),
+    "Measurement.Operation.Dmd.WCtl": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.WATT,
+    ),
+    "Measurement.Operation.EMS.CurStrat": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        enum_values=__EMS_STRATEGY_ENUM_VALUES,  # TODO: Measurement.Operation.EMS.CurStrat enum_values are incomplete, only [6646] are known
+    ),
+    "Measurement.Operation.EMS.EMSSrc": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__EMS_SOURCE_ENUM_VALUES,  # TODO: Measurement.Operation.EMS.EMSSrc enum_values are incomplete, only [6629] are known
+    ),
+    "Measurement.Operation.EMS.Health": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__HEALTH_ENUM_VALUES,  # TODO: Measurement.Operation.EMS.Health enum_values may be partially incorrect, only [455] are validated
+    ),
+    "Measurement.Operation.NbrQodStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.NbrRunStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.NbrStopStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.NbrWaitStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Operation.VArCtlVol.VolPu": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.PLAIN_NUMBER,  # TODO: Measurement.Operation.VArCtlVol.VolPu unit unknown, not found in CSV
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Plnt.CapacRtgWh": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.WATT_HOUR,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.Plnt.Frs.Aval": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__YES_NO_ENUM_VALUES,
+    ),
+    "Measurement.Plnt.TotAvalCha": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.WATT_HOUR,
+    ),
+    "Measurement.Plnt.TotAvalDsch": KnownChannelEntry(
+        device_kind=SMADeviceKind.BATTERY,
+        unit=SMAUnit.WATT_HOUR,
+    ),
+    "Measurement.PlntCtl.ActPwrCtlStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__ON_OFF_ENUM_VALUES,
+    ),
+    "Measurement.PlntCtl.DevMsTmOutDetCnt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        cumulative_mode=SMACumulativeMode.COUNTER,
+    ),
+    "Measurement.PlntCtl.ExPlntCtlTmOutDetCnt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        cumulative_mode=SMACumulativeMode.COUNTER,
+    ),
+    "Measurement.PlntCtl.GnErrReas": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.CODE,
+        category=SMAChannelCategory.DIAGNOSTIC,
+    ),
+    "Measurement.PlntCtl.GridMsTmOutDetCnt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.PLAIN_NUMBER,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        cumulative_mode=SMACumulativeMode.COUNTER,
+    ),
+    "Measurement.PlntCtl.ReactPwrCtlStt": KnownChannelEntry(
+        device_kind=SMADeviceKind.OTHER,
+        unit=SMAUnit.ENUM,
+        category=SMAChannelCategory.DIAGNOSTIC,
+        enum_values=__ON_OFF_ENUM_VALUES,
+    ),
+    # SMA Energy Meter
+    "Measurement.Metering.GridMs.AvgPF": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.POWER_FACTOR,
+    ),
+    "Measurement.Metering.GridMs.Hz": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.HERTZ,
+    ),
+    "Measurement.Metering.GridMs.PhV.AvgLL": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.Metering.GridMs.PhV.MaxLL": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.Metering.GridMs.PhV.phsA2B": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.Metering.GridMs.PhV.phsB2C": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
+    ),
+    "Measurement.Metering.GridMs.PhV.phsC2A": KnownChannelEntry(
+        device_kind=SMADeviceKind.GRID,
+        unit=SMAUnit.VOLT,
     ),
 }
 

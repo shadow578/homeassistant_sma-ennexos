@@ -816,6 +816,115 @@
             },
             "measurement_operation_wredex": {
                 "name": "External Active Power Reduction"
+            },
+            "measurement_inverter_curwctldrknom": {
+                "name": "PV power limitation via communication for direct marketing"
+            },
+            "measurement_metering_pccms_plnthz": {
+                "name": "Grid frequency at point of interconnection"
+            },
+            "measurement_operation_dmd_wctl": {
+                "name": "Current spec. active power limitation P"
+            },
+            "measurement_operation_ems_curstrat": {
+                "name": "Current energy management strategy",
+                "state": {
+                    "battery_reserve_from_pv_excess": "Battery reserve (from PV excess)"
+                }
+            },
+            "measurement_operation_ems_emssrc": {
+                "name": "Current energy management source",
+                "state": {
+                    "local_energy_management": "Local energy management"
+                }
+            },
+            "measurement_operation_ems_health": {
+                "name": "Operating state of the energy management",
+                "state": {
+                    "communication_error": "Communication Error",
+                    "off": "Off",
+                    "ok": "OK",
+                    "warning": "Warning",
+                    "fault": "Fault"
+                }
+            },
+            "measurement_operation_nbrqodstt": {
+                "name": "Number of inverters in state Q on Demand"
+            },
+            "measurement_operation_nbrrunstt": {
+                "name": "Number of inverters in state Run"
+            },
+            "measurement_operation_nbrstopstt": {
+                "name": "Number of inverters in state Stop"
+            },
+            "measurement_operation_nbrwaitstt": {
+                "name": "Number of inverters in state Wait"
+            },
+            "measurement_operation_varctlvol_volpu": {
+                "name": "Voltage (per unit) for reactive power control"
+            },
+            "measurement_plnt_capacrtgwh": {
+                "name": "Nominal capacity of the system"
+            },
+            "measurement_plnt_frs_aval": {
+                "name": "Availability fast reserve for storage unit (FRS)",
+                "state": {
+                    "yes": "Yes",
+                    "no": "No"
+                }
+            },
+            "measurement_plnt_totavalcha": {
+                "name": "Free capacity of the system"
+            },
+            "measurement_plnt_totavaldsch": {
+                "name": "Retrievable charge of the system"
+            },
+            "measurement_plntctl_actpwrctlstt": {
+                "name": "Active power mode active on plant level",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
+            },
+            "measurement_plntctl_devmstmoutdetcnt": {
+                "name": "Number of detected communication timeouts of device measured values"
+            },
+            "measurement_plntctl_explntctltmoutdetcnt": {
+                "name": "Number of detected communication timeouts to external plant controller"
+            },
+            "measurement_plntctl_gnerrreas": {
+                "name": "Reason for genset error"
+            },
+            "measurement_plntctl_gridmstmoutdetcnt": {
+                "name": "Number of detected communication timeouts of counter measured values"
+            },
+            "measurement_plntctl_reactpwrctlstt": {
+                "name": "Reactive power mode active on plant level",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
+            },
+            "measurement_metering_gridms_avgpf": {
+                "name": "Average power factor"
+            },
+            "measurement_metering_gridms_hz": {
+                "name": "Grid frequency"
+            },
+            "measurement_metering_gridms_phv_avgll": {
+                "name": "Average grid voltage line to line"
+            },
+            "measurement_metering_gridms_phv_maxll": {
+                "name": "Maximum grid voltage line to line"
+            },
+            "measurement_metering_gridms_phv_phsa2b": {
+                "name": "Grid voltage phase L1 against L2"
+            },
+            "measurement_metering_gridms_phv_phsb2c": {
+                "name": "Grid voltage phase L2 against L3"
+            },
+            "measurement_metering_gridms_phv_phsc2a": {
+                "name": "Grid voltage phase L3 against L1"
             }
         }
     }
